@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permit Application for Social Engagement</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap');
+
+        body {
+            font-family: 'Nanum Gothic', 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 768px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            font-size: 1.5em;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        label .korean {
+            font-weight: normal;
+            color: #666;
+            margin-left: 5px;
+        }
+        label .required {
+            color: red;
+            margin-left: 2px;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important for padding and width */
+            font-family: inherit;
+            font-size: 1em;
+        }
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        .flex-container {
+            display: flex;
+            gap: 20px;
+        }
+        .flex-item {
+            flex: 1;
+        }
+        .instruction {
+            color: #e60000;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #334e68;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #243b53;
+        }
+        #validation-messages {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fff0f0;
+            border: 1px solid #e60000;
+            border-radius: 4px;
+            color: #b30000;
+        }
+        #validation-messages p {
+            margin: 0 0 10px 0;
+        }
+        #validation-messages p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive styles for mobile */
+        @media (max-width: 600px) {
+            .flex-container {
+                flex-direction: column;
+                gap: 0;
+            }
+            .flex-item {
+                margin-bottom: 20px;
+            }
+             .flex-item:last-child {
+                margin-bottom: 0;
+            }
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Application for Permit to Socialize <span class="korean">(사교 허가 신청서)</span></h1>
+
+        <div id="validation-messages"></div>
+
+        <form id="permit-form" onsubmit="return false;">
+            
+            <div class="form-group">
+                <label>1. Applicant's Official Designation <span class="korean">(공식 명칭)</span><span class="required">*</span></label>
+                <div class="flex-container">
+                    <div class="flex-item">
+                        <label for="given-name" style="font-weight:normal; font-size: 0.9em;">Codename<span class="korean">(암호명)</span>:</label>
+                        <input type="text" id="given-name" name="given-name">
+                    </div>
+                    <div class="flex-item">
+                        <label for="surname" style="font-weight:normal; font-size: 0.9em;">Official Title<span class="korean">(공식 직함)</span>:</label>
+                        <input type="text" id="surname" name="surname">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="loyalty-no">2. Spousal Loyalty Identification Number <span class="korean">(배우자 충성도 식별 번호)</span><span class="required">*</span></label>
+                <input type="text" id="loyalty-no" name="loyalty-no">
+            </div>
+
+            <div class="form-group">
+                <label for="allegiance">3. Allegiance Status <span class="korean">(충성 상태)</span><span class="required">*</span></label>
+                <select id="allegiance" name="allegiance">
+                    <option value="committed">Fully Committed</option>
+                    <option value="distracted">Slightly Distracted (Thinking about snacks)</option>
+                    <option value="provisional">In the Doghouse (Provisional)</option>
+                    <option value="unknown">Error: Status Not Found</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>4. Duration of Approved Social Engagement <span class="korean">(사교 활동 허가 기간)</span></label>
+                <div class="flex-container">
+                    <div class="flex-item">
+                         <label for="date-departure" style="font-weight:normal; font-size: 0.9em;">★ Date of Departure from Domicile <span class="korean">(거주지 출발 날짜)</span></label>
+                         <input type="date" id="date-departure" name="date-departure">
+                    </div>
+                    <div class="flex-item">
+                         <label for="time-return" style="font-weight:normal; font-size: 0.9em;">★ Estimated Time of Return (ETR) <span class="korean">(예상 귀환 시각)</span></label>
+                         <input type="time" id="time-return" name="time-return">
+                    </div>
+                    <div class="flex-item">
+                        <label for="total-absence" style="font-weight:normal; font-size: 0.9em;">Total Absence <span class="korean">(총)</span></label>
+                        <input type="number" id="total-absence" name="total-absence" placeholder="minutes (분)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>5. Details of Social Rendezvous <span class="korean">(사교적 접선 상세 정보)</span><span class="required">*</span></label>
+                <label for="social-zone" style="font-weight:normal; font-size: 0.9em;">Designated Social Zone <span class="korean">(도착장소(구역))</span>:</label>
+                <input type="text" id="social-zone" name="social-zone" value="Torshov">
+
+                <label for="beverage" style="font-weight:normal; font-size: 0.9em; margin-top:10px;">Primary Beverage of Choice / Vessel No. <span class="korean">(주선호음료/선박편)</span>:</label>
+                <input type="text" id="beverage" name="beverage">
+                
+                <label for="accomplices" style="font-weight:normal; font-size: 0.9em; margin-top:10px;">List of Co-Conspirators / Airline <span class="korean">(공모자 명단/항공사)</span>:</label>
+                <input type="text" id="accomplices" name="accomplices">
+                <p class="instruction">* Please enter co-conspirators using full legal names. Nicknames will result in immediate denial.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="justification">6. Justification for Temporary Abandonment of Domestic Duties <span class="korean">(가사 의무의 일시적 포기에 대한 정당성)</span><span class="required">*</span></label>
+                <textarea id="justification" name="justification" placeholder="Provide a detailed, multi-paragraph essay. Vague answers like 'for fun' are not acceptable."></textarea>
+            </div>
+
+            <div class="form-group">
+                 <label>7. Declaration of Cuteness Level upon Return <span class="korean">(귀가 시 애교 수준 선언)</span><span class="required">*</span></label>
+                 <span>Grumpy Cat</span>
+                 <input type="range" id="cuteness" name="cuteness" min="0" max="100" style="width: calc(100% - 200px); margin: 0 10px; vertical-align: middle;">
+                 <span>Maximum Snuggles</span>
+            </div>
+
+            <div class="form-group">
+                <input type="checkbox" id="protocol" name="protocol" style="width: auto;">
+                <label for="protocol" style="display: inline;">I hereby confirm that I have memorized the Emergency Snack Protocol (ESP) and can deploy it upon request. <span class="korean">(비상 간식 프로토콜을 숙지했음을 확인합니다)</span><span class="required">*</span></label>
+            </div>
+
+            <button type="submit" class="submit-btn" onclick="validateForm()">Submit for Final Adjudication (최종 판결을 위해 제출)</button>
+
+        </form>
+    </div>
+
+    <script>
+        let submitAttempts = 0;
+
+        function validateForm() {
+            submitAttempts++;
+            const messagesDiv = document.getElementById('validation-messages');
+            let messages = [];
+
+            const intro = `<strong>MEMORANDUM FOR:</strong> Applicant "Biscuit Byron Biscuitson"<br><strong>FROM:</strong> The Office of Chief Adjudicator Mugsy<br><strong>SUBJECT:</strong> Review of Your Permit Application, Attempt #${submitAttempts}<br><hr style="border-top: 1px solid #c99; border-bottom: none;">`;
+
+            switch (submitAttempts) {
+                case 1:
+                    messages.push("<strong>STATUS: REJECTED.</strong> Your application has been received and is pending... however, it is currently rejected due to a critical error in Field 6 (Justification). The reason provided is insufficient. Please elaborate on the socio-economic importance of this specific social engagement.");
+                    break;
+                case 2:
+                    messages.push("<strong>STATUS: REJECTED, PENDING RE-EVALUATION.</strong> Submission #2 has been flagged by our system. Field 5 (Co-Conspirators) lacks sufficient detail. Please provide government names and their respective spouses' official written opinions on this outing. This is a non-negotiable requirement as per statute 4.B, paragraph 3.");
+                    break;
+                case 3:
+                    messages.push("<strong>STATUS: CRITICAL FAILURE.</strong> Rejection #3. The 'Declaration of Cuteness' slider in Field 7 is set to an alarmingly low level. This is a violation of the Snuggle Accord of 2024. Re-evaluate your commitment to post-outing affection immediately. Furthermore, your 'Spousal Loyalty ID' appears to be numerically identical to a pizza delivery phone number. Explain.");
+                    break;
+                case 4:
+                    messages.push("<strong>FINAL WARNING.</strong> Your allegiance status is now listed as 'Provisional'. You have failed to check the box for the Emergency Snack Protocol. This is a grievous oversight. Do you understand the gravity of a potential snack-related emergency? Your application is now locked for 24 hours or until a peace offering (preferably chocolate) is presented to the Chief Adjudicator.");
+                    break;
+                default:
+                     messages.push("<strong>SYSTEM ERROR 503: ADJUDICATOR OVERLOAD.</strong> The permit office is now closed due to excessive and increasingly nonsensical submissions. Please submit a bucket of ice cream and three (3) episodes of a mutually agreed-upon TV show to re-open the adjudication process. No further digital correspondence will be acknowledged. This decision is final. Sort of.");
+                    break;
+            }
+
+            messagesDiv.innerHTML = intro + messages.map(msg => `<p>${msg}</p>`).join('');
+            messagesDiv.style.display = 'block';
+            window.scrollTo(0, 0); // Scroll to top to show the message
+        }
+    </script>
+
+</body>
+</html>
